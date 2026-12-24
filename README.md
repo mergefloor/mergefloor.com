@@ -5,8 +5,10 @@ The website of [MergeFloor](https://github.com/mergefloor/mergefloor). It has st
 ```sh
 pnpm install
 pnpm dev       # http://localhost:8787
-pnpm deploy    # publishes public/ to mergefloor.com
+pnpm check     # the check that CI runs
 ```
+
+A merge to `main` publishes the site. The domains and DNS records are in [mergefloor/infrastructure](https://github.com/mergefloor/infrastructure).
 
 The pictures in `public/shots` come from `pnpm demo` in the app, so all their data is invented.
 
