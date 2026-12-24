@@ -1,6 +1,6 @@
 # MergeFloor
 
-> MergeFloor is an open source dashboard for GitHub. It shows how fast repos move, where pull requests wait, and how long an issue takes to reach a merge. You run it on your own machine.
+> MergeFloor is a source available dashboard for GitHub. It shows how fast repos move, where pull requests wait, and how long an issue takes to reach a merge. You run it on your own machine.
 
 MergeFloor treats software delivery as a production line. Each open pull request waits at one station: in work, CI, review, ready to merge, or rework (conflicts, failed CI, requested changes). The station with the longest queue is the bottleneck.
 
@@ -14,7 +14,7 @@ MergeFloor treats software delivery as a production line. Each open pull request
 
 ## Facts
 
-- License: MIT. Price: free. There is no hosted version yet.
+- License: FSL-1.1-ALv2 (source available, not open source). Each version becomes Apache 2.0 after two years. Price: free. There is no hosted version yet.
 - It runs with Docker, with Node 22.18 or newer, or as a service on a Mac.
 - It only reads from GitHub, and stores its data in a local SQLite file.
 - `pnpm demo` starts it with invented data and no token.

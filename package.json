@@ -1,7 +1,7 @@
 {
   "name": "mergefloor-site",
   "private": true,
-  "license": "MIT",
+  "license": "FSL-1.1-ALv2",
   "scripts": {
     "dev": "wrangler dev",
     "check": "wrangler deploy --dry-run",
