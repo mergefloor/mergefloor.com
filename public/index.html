@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MergeFloor: find what blocks your pull requests</title>
+  <meta name="description" content="MergeFloor is an open source dashboard for GitHub. It shows how fast your repos move, where pull requests wait, and how long an issue takes to reach a merge.">
+  <link rel="canonical" href="https://mergefloor.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mergefloor.com/">
+  <meta property="og:title" content="MergeFloor: find what blocks your pull requests">
+  <meta property="og:description" content="See the pace of your software factory, and what blocks it. Open source, and it runs on your own machine.">
+  <meta property="og:image" content="https://mergefloor.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#dfe5df">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/line.js" type="module"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MergeFloor","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Docker","description":"Open source dashboard that shows how fast GitHub repos move and where pull requests wait.","url":"https://mergefloor.com/","license":"https://opensource.org/license/mit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="bar">
+    <a class="name" href="/"><img src="/icon.svg" alt="" width="28" height="28">MergeFloor</a>
+    <nav aria-label="Main"><a href="#shows">What it shows</a><a href="#run">Run it</a><a href="https://github.com/mergefloor/mergefloor">GitHub</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h1>Your pull requests are on a production line. See where it stops.</h1>
+      <div class="lead">
+        <p>MergeFloor reads your GitHub repos and shows the pace of the line, the station with the longest queue, and the time from an issue to its merge.</p>
+        <p class="actions"><a class="button" href="#run">Run it on your machine</a> <a href="https://github.com/mergefloor/mergefloor">Read the source on GitHub</a></p>
+      </div>
+    </section>
+
+    <section class="floor" aria-labelledby="try">
+      <div class="floor-head">
+        <h2 id="try">Try it: one station blocks this line. Add a worker to it.</h2>
+        <p id="report" role="status">Pull requests arrive from the left.</p>
+      </div>
+      <div id="line"></div>
+      <div class="floor-foot">
+        <p><strong id="output">0</strong> merged per minute</p>
+        <button type="button" id="reset">Start again</button>
+      </div>
+      <noscript><p>This small simulation needs JavaScript. The rest of the page works without it.</p></noscript>
+    </section>
+
+    <section id="shows" class="shows" aria-label="What MergeFloor shows">
+      <article>
+        <div><h2>Where the work waits</h2>
+          <p>Each open pull request waits at one station: CI, review, merge, or rework. The longest queue gets the bottleneck mark, and the biggest queues in each repo are one click away.</p></div>
+        <img src="/shots/line.webp" width="1208" height="514" loading="lazy" alt="The production line in MergeFloor. Review has the bottleneck mark.">
+      </article>
+      <article>
+        <div><h2>How long an issue really takes</h2>
+          <p>The median hides the bad days. MergeFloor also shows p95 and p99 from the first line of an issue to the merge that closes it, and it names the slowest ones.</p></div>
+        <img src="/shots/lead.webp" width="1208" height="276" loading="lazy" alt="Median, p95 and p99 of the time from issue to merged pull request, with the five slowest issues.">
+      </article>
+      <article>
+        <div><h2>What gets your effort</h2>
+          <p>Give your repos GitHub topics such as <code>focus-product</code>. You then see which share of the work goes to the product, to your tools, and to everything else.</p></div>
+        <img src="/shots/focus.webp" width="1208" height="379" loading="lazy" alt="The share of the work in four areas, with a chart for each day.">
+      </article>
+      <article class="agent">
+        <div><h2>A number your agent can work on</h2>
+          <p>Each value has a copy button. Paste it to your coding agent with a goal. The text holds the meaning of the value and a command that reads it again, so the agent can prove that it helped.</p></div>
+        <figure><pre tabindex="0"><code>Metric: Issue to merged PR, p95
+Value now: 7.7 d
+Period: Last 30 days
+Meaning: Time from the start of an issue to
+  the merge of the PR that closes it.
+Read it again: curl -s 'http://localhost:4870/api/
+  dashboard?window=30d&amp;path=lead.current.p95'
+
+<b>Take this to half the time.</b></code></pre></figure>
+      </article>
+    </section>
+
+    <section id="run" class="run">
+      <div>
+        <h2>Run it on your machine</h2>
+        <p>You need Docker and a GitHub login in the <code>gh</code> command. MergeFloor only reads from GitHub, and your data stays with you.</p>
+        <p>It checks 100 repos with one request, and stops before it uses the GitHub quota that your other tools need.</p>
+      </div>
+      <div>
+        <pre tabindex="0"><code>git clone https://github.com/mergefloor/mergefloor
+cd mergefloor
+docker build -t mergefloor .
+docker run -d --name mergefloor \
+  -e GITHUB_TOKEN="$(gh auth token)" \
+  -p 127.0.0.1:4870:4870 \
+  -v mergefloor:/data mergefloor</code></pre>
+        <p>Then open <code>http://localhost:4870</code> and choose your repos. To look around first, run <code>pnpm demo</code>. It has invented data and needs no token.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>MergeFloor is open source under the MIT license. A hosted version does not exist yet. <a href="https://github.com/mergefloor/mergefloor/issues">Tell us what you need from one.</a></p>
+  </footer>
+</body>
+</html>
