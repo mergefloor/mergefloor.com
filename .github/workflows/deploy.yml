@@ -29,8 +29,14 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - name: Check that the new version is live
         run: |
+          # Compare the live files with the files in public/. Skip 404.html and _headers: they are not served as plain files.
           for i in $(seq 12); do
-            curl -fsS https://mergefloor.com/ | cmp -s - public/index.html && exit 0
+            ok=1
+            curl -fsS https://mergefloor.com/ | cmp -s - public/index.html || ok=0
+            for f in $(cd public && find . -type f ! -name index.html ! -name 404.html ! -name _headers | sed 's#^\./##'); do
+              curl -fsS "https://mergefloor.com/$f" | cmp -s - "public/$f" || ok=0
+            done
+            [ "$ok" = 1 ] && exit 0
             sleep 5
           done
           echo "::error::mergefloor.com does not show this version" && exit 1
