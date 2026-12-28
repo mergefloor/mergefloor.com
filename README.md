@@ -10,7 +10,7 @@ pnpm check     # the check that CI runs
 
 A merge to `main` publishes the site. The domains and DNS records are in [mergefloor/infrastructure](https://github.com/mergefloor/infrastructure).
 
-The pictures in `public/shots` come from `pnpm demo` in the app, so all their data is invented.
+The pictures in `public/shots` come from `mergefloor --demo` in the app, so all their data is invented.
 
 ## License
 
